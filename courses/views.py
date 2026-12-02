@@ -5,7 +5,7 @@ from django.db.models import Q
 from datetime import date, time
 
 from .forms import CourseForm
-from .models import Course
+from .models import Category, Course
 
 
 
@@ -16,10 +16,62 @@ def visible_courses(user):
     return courses.filter(is_active=True)
 
 
+COURSE_SORT_FIELDS = {
+    "created_at": "Date added",
+    "title": "Title",
+    "category__name": "Category",
+    "price": "Price",
+    "capacity": "Capacity",
+}
+
+
 @require_safe #only GET and HEAD req
 def course_list(request):
     courses = visible_courses(request.user)
-    return render(request, "courses/course_list.html", {"courses": courses})
+    search = request.GET.get("q", "").strip()
+    category = request.GET.get("category", "")
+    level = request.GET.get("level", "")
+    price = request.GET.get("price", "")
+    sort = request.GET.get("sort", "created_at")
+    if sort not in COURSE_SORT_FIELDS:
+        sort = "created_at"
+    direction = request.GET.get("direction", "desc")
+    if direction not in ("asc", "desc"):
+        direction = "desc"
+    ordering = f"-{sort}" if direction == "desc" else sort
+    categories = Category.objects.filter(courses__in=courses).distinct()
+
+    if category:
+        courses = courses.filter(category__slug=category)
+    if level in dict(Course.LEVEL_CHOICES):
+        courses = courses.filter(level=level)
+    if price == "free":
+        courses = courses.filter(price=0)
+    elif price == "paid":
+        courses = courses.filter(price__gt=0)
+
+    if search:
+        courses = courses.filter(
+            Q(title__icontains=search)
+            | Q(description__icontains=search)
+        )
+
+    return render(
+        request,
+        "courses/course_list.html",
+        {
+            "courses": courses.order_by(ordering),
+            "search": search,
+            "sort_fields": COURSE_SORT_FIELDS,
+            "selected_direction": direction,
+            "selected_sort": sort,
+            "categories": categories,
+            "levels": Course.LEVEL_CHOICES,
+            "selected_category": category,
+            "selected_level": level,
+            "selected_price": price,
+        },
+    )
 
 
 @require_safe

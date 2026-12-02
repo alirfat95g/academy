@@ -9,6 +9,65 @@
         <p>Find a course for your next step.</p>
     </section>
 
+    <form class="course-search" method="get" action="{% url 'course_list' %}">
+        <label for="course-search">Search courses</label>
+        <input
+            type="search"
+            id="course-search"
+            name="q"
+            value="{{ search }}"
+        >
+        <div class="course-filters">
+            <div>
+                <label for="course-category">Category</label>
+                <select id="course-category" name="category">
+                    <option value="">All categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category.slug }}"{% if selected_category == category.slug %} selected{% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="course-level">Level</label>
+                <select id="course-level" name="level">
+                    <option value="">All levels</option>
+                    {% for value, label in levels %}
+                        <option value="{{ value }}"{% if selected_level == value %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="course-price">Price</label>
+                <select id="course-price" name="price">
+                    <option value="">Any price</option>
+                    <option value="free"{% if selected_price == "free" %} selected{% endif %}>Free</option>
+                    <option value="paid"{% if selected_price == "paid" %} selected{% endif %}>Paid</option>
+                </select>
+            </div>
+            <div>
+                <label for="course-sort">Sort by</label>
+                <select id="course-sort" name="sort">
+                    {% for value, label in sort_fields.items %}
+                        <option value="{{ value }}"{% if selected_sort == value %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="course-direction">Sort direction</label>
+                <select id="course-direction" name="direction">
+                    <option value="asc"{% if selected_direction == "asc" %} selected{% endif %}>Ascending</option>
+                    <option value="desc"{% if selected_direction == "desc" %} selected{% endif %}>Descending</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="action" type="submit">Show results</button>
+            {% if search or selected_category or selected_level or selected_price or selected_sort != "created_at" or selected_direction != "desc" %}
+                <a class="course-link" href="{% url 'course_list' %}">Reset search, filters and sort</a>
+            {% endif %}
+        </div>
+    </form>
+
     <ul class="course-grid">
         {% for course in courses %}
             <li class="course-card">

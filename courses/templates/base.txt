@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Training Center{% endblock %}</title>
+
+
+    <link rel="stylesheet" href="{% static 'courses/css/style.css' %}?v=course-filters-1">
+    {% block page_styles %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container course-nav">
+            <a class="brand" href="{% url 'course_list' %}">
+                Training Center
+            </a>
+            {% if request.user.is_staff %}
+                <a class="action" href="{% url 'course_create' %}">Add a course</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
