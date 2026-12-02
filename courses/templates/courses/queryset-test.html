@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}QuerySet Practice | Training Center{% endblock %}
+
+{% block page_styles %}
+    <style>
+        .queryset-results {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        .queryset-results table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .queryset-results th,
+        .queryset-results td {
+            padding: .75rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: start;
+        }
+
+        .queryset-results thead {
+            background: #edf2f7;
+        }
+
+        .queryset-results .queryset-status {
+            white-space: nowrap;
+            overflow-wrap: normal;
+        }
+
+        .queryset-results .queryset-status .badge {
+            display: inline-block;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <section aria-labelledby="queryset-heading">
+        <div class="page-heading">
+            <h1 id="queryset-heading">QuerySet results</h1>
+            <p>Courses returned: {{ courses|length }}</p>
+        </div>
+
+        <div class="queryset-results" role="region" aria-label="Query results" tabindex="0">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Course title</th>
+                        <th scope="col">Level</th>
+                        <th scope="col">Price (tomans)</th>
+                        <th scope="col">Capacity</th>
+                        <th scope="col">Start date</th>
+                        <th scope="col" class="queryset-status">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td>{{ course.pk }}</td>
+                            <th scope="row">{{ course.title }}</th>
+                            <td>{{ course.get_level_display }}</td>
+                            <td>{{ course.price|floatformat:"-2g" }}</td>
+                            <td>{{ course.capacity }}</td>
+                            <td><bdi>{{ course.start_date|date:"Y/m/d"|default:"—" }}</bdi></td>
+                            <td class="queryset-status">
+                                {% if course.is_active %}
+                                    <span class="badge status-active">Active</span>
+                                {% else %}
+                                    <span class="badge status-inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="7">دوره ای با مشخصات وارد شده وجود ندارد</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

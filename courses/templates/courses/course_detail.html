@@ -1,29 +1,29 @@
 {% extends "base.html" %}
-{% block title %}{{ course.title }} | آموزشگاه{% endblock %}
+{% block title %}{{ course.title }} | Training Center{% endblock %}
 {% block content %}
     <article class="course-card detail-panel">
         <div class="card-labels">
             <span class="badge">{{ course.category.name }}</span>
             <span class="badge">{{ course.get_level_display }}</span>
-            {% if not course.is_active %}<span class="badge status-inactive">غیرفعال</span>{% endif %}
+        {% if not course.is_active %}<span class="badge status-inactive">Inactive</span>{% endif %}
         </div>
         <h1>{{ course.title }}</h1>
         <p class="description">{{ course.description|linebreaksbr }}</p>
         <dl class="course-info">
-            <dt>ظرفیت</dt><dd>{{ course.capacity }} نفر</dd>
-            <dt>مدت آموزش</dt><dd><bdi>{{ course.duration }}</bdi></dd>
-            <dt>تاریخ شروع</dt><dd>{{ course.start_date|date:"Y/m/d"|default:"هنوز مشخص نشده" }}</dd>
-            <dt>ساعت شروع</dt><dd>{{ course.start_time|time:"H:i"|default:"هنوز مشخص نشده" }}</dd>
+        <dt>Capacity</dt><dd>{{ course.capacity }} students</dd>
+        <dt>Instruction time</dt><dd><bdi>{{ course.duration }}</bdi></dd>
+        <dt>Start date</dt><dd>{{ course.start_date|date:"Y/m/d"|default:"To be announced" }}</dd>
+        <dt>Start time</dt><dd>{{ course.start_time|time:"H:i"|default:"To be announced" }}</dd>
         </dl>
         <div class="course-meta">
-            <span>قیمت دوره</span>
-            <strong>{% if course.price == 0 %}رایگان{% else %}{{ course.price|floatformat:"-2g" }} تومان{% endif %}</strong>
+        <span>Course price</span>
+        <strong>{% if course.price == 0 %}Free{% else %}{{ course.price|floatformat:"-2g" }} tomans{% endif %}</strong>
         </div>
-        <a class="course-link" href="{% url 'course_list' %}">بازگشت به فهرست دوره‌ها</a>
+    <a class="course-link" href="{% url 'course_list' %}">Back to all courses</a>
         {% if request.user.is_staff %}
             <div class="actions course-management">
-                <a class="action" href="{% url 'course_update' course.pk %}">ویرایش دوره</a>
-                <a class="delete-link" href="{% url 'course_delete' course.pk %}">حذف دوره</a>
+            <a class="action" href="{% url 'course_update' course.pk %}">Edit course</a>
+            <a class="delete-link" href="{% url 'course_delete' course.pk %}">Delete course</a>
             </div>
         {% endif %}
     </article>

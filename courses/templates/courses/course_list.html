@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}فهرست دوره‌ها | آموزشگاه{% endblock %}
+{% block title %}Courses | Training Center{% endblock %}
 
 {% block content %}
     <section class="page-heading">
-        <p class="eyebrow">یادگیری را شروع کن</p>
-        <h1>دوره‌های آموزشی</h1>
-        <p>برای قدم بعدی مسیر یادگیری‌ات آماده شو.</p>
+        <p class="eyebrow">Start learning</p>
+        <h1>Courses</h1>
+        <p>Find a course for your next step.</p>
     </section>
 
     <ul class="course-grid">
@@ -31,63 +31,63 @@
                 </div>
 
                 <dl class="course-info">
-                    <dt>ظرفیت</dt>
-                    <dd>{{ course.capacity }} نفر</dd>
+                    <dt>Capacity</dt>
+                    <dd>{{ course.capacity }} students</dd>
 
-                    <dt>مدت کل آموزش</dt>
+                    <dt>Total instruction time</dt>
                     <dd>
                         <bdi>{{ course.duration }}</bdi>
                     </dd>
 
-                    <dt>تاریخ شروع</dt>
+                    <dt>Start date</dt>
                     <dd>
-                        {{ course.start_date|date:"Y/m/d"|default:"هنوز مشخص نشده" }}
+                        {{ course.start_date|date:"Y/m/d"|default:"To be announced" }}
                     </dd>
 
-                    <dt>ساعت شروع</dt>
+                    <dt>Start time</dt>
                     <dd>
-                        {{ course.start_time|time:"H:i"|default:"هنوز مشخص نشده" }}
+                        {{ course.start_time|time:"H:i"|default:"To be announced" }}
                     </dd>
 
-                    <dt>وضعیت دوره</dt>
+                    <dt>Course status</dt>
                     <dd>
                         {% if course.is_active %}
-                            <span class="status-active">فعال</span>
+                            <span class="status-active">Active</span>
                         {% else %}
-                            <span class="status-inactive">غیرفعال</span>
+                            <span class="status-inactive">Inactive</span>
                         {% endif %}
                     </dd>
                 </dl>
 
                 <details class="course-record">
-                    <summary>اطلاعات ثبت دوره</summary>
+                    <summary>Course record</summary>
 
                     <p>
-                        ایجاد:
+                        Created:
                         {{ course.created_at|date:"Y/m/d H:i" }}
                     </p>
 
                     <p>
-                        آخرین ویرایش:
+                        Last updated:
                         {{ course.updated_at|date:"Y/m/d H:i" }}
                     </p>
                 </details>
 
                 <div class="course-meta">
-                    <span>قیمت دوره</span>
+                    <span>Course price</span>
 
                     <strong>
                         {% if course.price == 0 %}
-                            رایگان
+                            Free
                         {% else %}
-                            {{ course.price|floatformat:"-2g" }} تومان
+                            {{ course.price|floatformat:"-2g" }} tomans
                         {% endif %}
                     </strong>
                 </div>
             </li>
         {% empty %}
             <li class="empty-state">
-                دوره‌ای برای نمایش وجود ندارد.
+                No courses to display.
             </li>
         {% endfor %}
     </ul>

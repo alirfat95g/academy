@@ -5,12 +5,12 @@
     <link rel="stylesheet" href="{% static 'courses/css/course-create.css' %}">
 {% endblock %}
 
-{% block title %}{{ heading }} | آموزشگاه{% endblock %}
+{% block title %}{{ heading }} | Training Center{% endblock %}
 
 {% block content %}
     <section class="editor create-page">
         <header class="create-header">
-            <a class="course-link" href="{% url 'course_list' %}">فهرست دوره‌ها</a>
+        <a class="course-link" href="{% url 'course_list' %}">All courses</a>
             <h1>{{ heading }}</h1>
         </header>
         <form class="course-card create-form" method="post" novalidate>
@@ -30,11 +30,11 @@
             </div>
             <div class="actions">
                 {% if course %}
-                    <button class="action" type="submit">ذخیرهٔ تغییرات</button>
-                    <a class="course-link" href="{% url 'course_detail' course.pk %}">انصراف</a>
+                <button class="action" type="submit">Save changes</button>
+                <a class="course-link" href="{% url 'course_detail' course.pk %}">Cancel</a>
                 {% else %}
-                    <button class="action" type="submit">ثبت دوره</button>
-                    <a class="course-link" href="{% url 'course_list' %}">انصراف</a>
+                <button class="action" type="submit">Add course</button>
+                <a class="course-link" href="{% url 'course_list' %}">Cancel</a>
                 {% endif %}
             </div>
         </form>
